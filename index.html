@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Für Hischam</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f6a73">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Für Hischam">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, einfach, große Knöpfe – für eine Mutter am Handy
+   IDEA: ein Zettel an die Kühlschranktür, nur digital
+   PICTURE: der Kalender selbst, oben, groß zum Antippen
+   COLOUR and TYPE: wie die Zentrale – weißer Grund, Tinte, Petrol als Akzent; Archivo + Inter
+   LAYOUT: eine Spalte, Kacheln untereinander, max. 560px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#121417);--card:light-dark(#fff,#1c1f24);--ink:light-dark(#15171a,#eceae4);
+--mute:light-dark(#5d6168,#9ea3ab);--line:light-dark(#e2e0da,#2c3037);--pet:light-dark(#0f6a73,#5cc4cc);--petbg:light-dark(#e3f1f2,#16302f);
+--red:light-dark(#c42a17,#ff6a55);--redbg:light-dark(#fdebe7,#3a1d19);--grn:light-dark(#2f6b12,#97c459);--grnbg:light-dark(#eaf3de,#1d2b12);--btn:light-dark(#f1f0ec,#262a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 48px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h1{font:800 clamp(26px,7vw,34px)/1.1 Archivo,sans-serif;margin:0 0 4px;text-wrap:balance}
+h2{font:700 18px/1.2 Archivo,sans-serif;margin:0 0 10px}
+.mute{color:var(--mute);font-size:15px}
+button{font:600 16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pet);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);width:100%;font-size:18px;min-height:54px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nav b{font:700 19px Archivo,sans-serif}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal .h{text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.cal button{min-height:0;aspect-ratio:1/1;padding:0;font-size:16px;border-radius:10px;border:1px solid transparent;position:relative}
+.cal button.today{border-color:var(--ink)}
+.cal button.sel{background:var(--ink);color:var(--bg)}
+.cal button.past{opacity:.35}
+.cal button i{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pet)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.types button{min-height:56px;font-size:16px;line-height:1.2}
+.types button[aria-pressed=true]{background:var(--petbg);color:var(--pet);border:2px solid var(--pet)}
+label.lb{display:block;font-size:15px;color:var(--mute);margin:12px 0 6px;font-weight:600}
+input,textarea{font:17px Inter,sans-serif;width:100%;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.time{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.err{color:var(--red);font-size:15px;margin-top:8px}.err:empty{display:none}
+.row{padding:12px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}.row:last-child{border:0}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.s-offen{background:var(--btn);color:var(--mute)}.s-bestaetigt{background:var(--grnbg);color:var(--grn)}.s-abgelehnt{background:var(--redbg);color:var(--red)}.s-zurueckgezogen{background:var(--btn);color:var(--mute)}
+.small{min-height:36px;font-size:14px;padding:0 10px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:16px;display:none;max-width:92vw;z-index:5}
+#status{color:var(--red);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card"><h1>Hallo beste Mama aller Zeiten</h1><div class="mute">Schick Hischam einen Termin oder eine Nachricht. Er sieht sie in seinem Planer und sagt dir hier Bescheid.</div><div id="status"></div></section>
+  <section class="card">
+    <div class="nav"><button type="button" id="prev" aria-label="Vorheriger Monat">‹</button><b id="mon"></b><button type="button" id="next" aria-label="Nächster Monat">›</button></div>
+    <div class="cal" id="cal"></div>
+    <p class="mute" style="margin:10px 0 0">Tag antippen · <span id="selTxt">noch kein Tag gewählt</span></p>
+  </section>
+  <section class="card">
+    <h2>Worum geht's?</h2>
+    <div class="types" role="group" aria-label="Art der Anfrage">
+      <button type="button" data-typ="hunde">Auf die Hunde aufpassen</button>
+      <button type="button" data-typ="termin">Termin</button>
+      <button type="button" data-typ="erledigen">Bitte erledigen</button>
+      <button type="button" data-typ="info">Nur zur Info</button>
+    </div>
+    <form id="f" autocomplete="off">
+      <div id="whatBox"><label class="lb" for="was">Was?</label><input id="was" name="was" placeholder="z. B. Oma zum Arzt begleiten"></div>
+      <label class="lb">Uhrzeit <span style="font-weight:400">(optional)</span></label>
+      <div class="time"><input type="time" name="von" aria-label="von"><span class="mute">bis</span><input type="time" name="bis" aria-label="bis"></div>
+      <div class="mute" style="font-size:14px;margin-top:6px">„bis“ kann leer bleiben. Ohne Uhrzeit heißt: irgendwann an dem Tag.</div>
+      <label class="lb" for="notiz">Notiz <span style="font-weight:400">(optional)</span></label>
+      <textarea id="notiz" name="notiz" placeholder="z. B. Futter steht im Schrank"></textarea>
+      <div class="err" id="err" role="alert"></div>
+      <button type="submit" class="pri" style="margin-top:14px">Abschicken</button>
+    </form>
+  </section>
+  <section class="card"><h2>Meine Anfragen</h2><div id="list"><p class="mute">Lädt …</p></div></section>
+</div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const valid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const lab=s=>{const d=parse(s);return WD[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'};
+const today=()=>iso(new Date());
+const TYP={hunde:'Auf die Hunde aufpassen',termin:'Termin',erledigen:'Bitte erledigen',info:'Nur zur Info'};
+const ST={offen:'noch offen',bestaetigt:'bestätigt',abgelehnt:'klappt leider nicht',zurueckgezogen:'zurückgezogen'};
+const SB='https://uvjyiidmdvqsabdqxwth.supabase.co/rest/v1/rpc/',KEY='sb_publishable_CjpuDPX7APQgXVMlHZmdhQ_R7BEmtx_';
+let K=null;try{const h=new URLSearchParams(location.hash.slice(1)).get('k');if(h){K=h;localStorage.setItem('mamaK',h);}else K=localStorage.getItem('mamaK');}catch(_){K=new URLSearchParams(location.hash.slice(1)).get('k');}
+async function rpc(fn,args){const r=await fetch(SB+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_secret:K,...args})});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null;}
+let db=null,items=[],sel=null,typ=null,mon=today().slice(0,7)+'-01',busy=false,okOnce=false;
+const norm=a=>({...a,date:a.datum,von:a.von?String(a.von).slice(0,5):null,bis:a.bis?String(a.bis).slice(0,5):null,created:a.created_at});
+async function load(){try{const r=await rpc('mama_list',{});items=(r||[]).map(norm);okOnce=true;$('status').textContent='';render();}catch(e){$('status').textContent=okOnce?'Verbindung kurz weg – versuche es gleich wieder.':'Die Seite konnte nicht laden. Bitte den Link von Hischam nochmal öffnen.';}}
+const timeTxt=a=>a.von?(a.bis?a.von+'–'+a.bis+' Uhr':'ab '+a.von+' Uhr'):'';
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',3500);}
+function renderCal(){
+  const d=parse(mon),y=d.getFullYear(),m=d.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),T=today();
+  $('mon').textContent=MN[m]+' '+y;
+  const has=new Set(items.filter(a=>a.status!=='zurueckgezogen').map(a=>a.date));
+  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
+  for(let i=1;i<=dim;i++){const ds=iso(new Date(y,m,i));h+=`<button type="button" data-day="${ds}" class="${ds===T?'today ':''}${ds===sel?'sel ':''}${ds<T?'past':''}" aria-label="${lab(ds)}${has.has(ds)?', Anfrage vorhanden':''}" aria-pressed="${ds===sel}">${i}${has.has(ds)?'<i></i>':''}</button>`;}
+  $('cal').innerHTML=h;
+  $('selTxt').textContent=sel?'gewählt: '+lab(sel):'noch kein Tag gewählt';
+}
+function renderTypes(){document.querySelectorAll('[data-typ]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.typ===typ)));
+  $('whatBox').style.display=typ==='hunde'?'none':'';}
+function renderList(){
+  const L=items.slice().sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
+  $('list').innerHTML=L.length?L.map(a=>`<div class="row"><div><b>${valid(a.date)?lab(a.date):''}${timeTxt(a)?' · '+esc(timeTxt(a)):''}</b><div>${esc(a.typ==='hunde'?TYP.hunde:(a.was||TYP[a.typ]||''))}</div>${a.notiz?`<div class="mute">${esc(a.notiz)}</div>`:''}${a.antwort?`<div class="mute">Hischam: ${esc(a.antwort)}</div>`:''}${a.status==='offen'&&db?`<button type="button" class="small" data-back="${esc(a.id)}">Zurückziehen</button>`:''}</div><span class="st s-${esc(a.status||'offen')}">${esc(ST[a.status]||ST.offen)}</span></div>`).join(''):'<p class="mute">Noch keine Anfragen.</p>';
+}
+function render(){renderCal();renderTypes();renderList();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.day){sel=b.dataset.day;$('err').textContent='';renderCal();}
+  else if(b.dataset.typ){typ=b.dataset.typ;$('err').textContent='';renderTypes();}
+  else if(b.id==='prev'||b.id==='next'){const d=parse(mon);mon=iso(new Date(d.getFullYear(),d.getMonth()+(b.id==='next'?1:-1),1));renderCal();}
+  else if(b.dataset.back&&db){rpc('mama_withdraw',{p_id:b.dataset.back}).then(()=>{toast('Zurückgezogen');load();}).catch(()=>toast('Das hat nicht geklappt. Bitte nochmal versuchen.'));}
+});
+$('f').addEventListener('input',()=>{$('err').textContent='';});
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;const f=e.target,err=$('err');
+  const was=f.elements.was.value.trim(),von=f.elements.von.value,bis=f.elements.bis.value,notiz=f.elements.notiz.value.trim();
+  if(!sel){err.textContent='Bitte oben im Kalender einen Tag antippen.';return;}
+  if(!typ){err.textContent='Bitte auswählen, worum es geht.';return;}
+  if(typ!=='hunde'&&!was){err.textContent='Bitte kurz schreiben, was es ist.';return;}
+  if(bis&&!von){err.textContent='Bitte auch die Anfangszeit eintragen.';return;}
+  if(von&&bis&&bis<=von){err.textContent='„bis“ muss nach „von“ liegen.';return;}
+  if(!db){err.textContent='Gerade keine Verbindung. Bitte später nochmal versuchen.';return;}
+  busy=true;
+  try{await rpc('mama_add',{p_typ:typ,p_was:typ==='hunde'?'':was,p_datum:sel,p_von:von||null,p_bis:bis||null,p_notiz:notiz});
+    f.reset();typ=null;sel=null;await load();toast('Abgeschickt – Hischam sieht es gleich.');}
+  catch(x){err.textContent='Das hat nicht geklappt. Bitte nochmal versuchen.';}
+  busy=false;
+});
+if(!K){$('status').textContent='Bitte den Link von Hischam öffnen – nur damit funktioniert die Seite.';$('list').innerHTML='';}
+else{db=true;load();setInterval(()=>{if(document.visibilityState==='visible')load();},5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load();});}
+render();
+}
+</script>
+</body>
+</html>

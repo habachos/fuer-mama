@@ -1,1 +1,3 @@
-# fuer-mama
+# Für Hischam
+
+Kleine Anfrage-Seite. Enthält keine persönlichen Daten.
