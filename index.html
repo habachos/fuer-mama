@@ -136,6 +136,7 @@ $('f').addEventListener('submit',async e=>{
   const was=f.elements.was.value.trim(),von=f.elements.von.value,bis=f.elements.bis.value,notiz=f.elements.notiz.value.trim();
   if(!sel){err.textContent='Bitte oben im Kalender einen Tag antippen.';return;}
   if(!typ){err.textContent='Bitte auswählen, worum es geht.';return;}
+  if(sel<today()){err.textContent='Dieser Tag ist schon vorbei. Bitte einen anderen Tag antippen.';return;}
   if(typ!=='hunde'&&!was){err.textContent='Bitte kurz schreiben, was es ist.';return;}
   if(bis&&!von){err.textContent='Bitte auch die Anfangszeit eintragen.';return;}
   if(von&&bis&&bis<=von){err.textContent='„bis“ muss nach „von“ liegen.';return;}
